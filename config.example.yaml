@@ -1,0 +1,48 @@
+# Copy to ~/.config/agent-notify/config.yaml (install does this for you).
+
+enabled: true
+
+events:
+  approval:
+    sound: true
+    desktop: true
+    sound_name: Glass
+  done:
+    sound: true
+    desktop: true
+    sound_name: Tink
+  error:
+    sound: true
+    desktop: true
+    sound_name: Basso
+  info:
+    sound: false
+    desktop: true
+    sound_name: Purr
+
+throttle:
+  # Drop an identical event (type + agent + cwd + message) inside this window.
+  duplicate_window_seconds: 45
+  # done/info sound is global so five agents finishing at once only chime once.
+  # approval/error sound is per agent so two different agents can both alert.
+  sound_cooldown_seconds:
+    approval: 8
+    error: 8
+    done: 12
+    info: 30
+  desktop_cooldown_seconds:
+    approval: 0
+    error: 0
+    done: 8
+    info: 20
+
+agent_names:
+  claude: Claude Code
+  codex: Codex
+  gemini: Gemini CLI
+  grok: Grok
+
+# Optional per-event override:
+# events:
+#   approval:
+#     sound_file: ~/.config/agent-notify/sounds/approval.wav
