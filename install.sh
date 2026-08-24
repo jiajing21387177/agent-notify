@@ -14,7 +14,7 @@ REPO="${AGENT_NOTIFY_REPO:-jiajing21387177/agent-notify}"
 REF="${AGENT_NOTIFY_REF:-main}"
 SHARE="${AGENT_NOTIFY_SHARE:-$HOME/.local/share/agent-notify}"
 
-log() { printf 'agent-notify: %s\n' "$*"; }
+log() { printf 'agent-notify: %s\n' "$*" >&2; }
 die() { printf 'agent-notify: %s\n' "$*" >&2; exit 1; }
 
 need_python() {
